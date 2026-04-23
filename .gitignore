@@ -1,0 +1,70 @@
+# --- OS ---
+.DS_Store
+.AppleDouble
+.LSOverride
+Thumbs.db
+
+# --- Secrets & local env ---
+.env
+.env.*
+!.env.example
+web/.env
+web/.env.*
+!web/.env.example
+
+# --- Python ---
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+.venv/
+venv/
+ENV/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+.tox/
+.nox/
+
+# --- Node / Next.js (web/) ---
+web/node_modules/
+web/.pnpm-store/
+web/.next/
+web/out/
+web/.turbo/
+web/.vercel/
+web/*.tsbuildinfo
+
+# --- Logs & local runtime ---
+*.log
+.workflow-api.log
+.workflow-web.log
+
+# --- Recorded sessions & artifacts (local only) ---
+sessions/
+
+# --- Editors & tooling ---
+.idea/
+*.swp
+*.swo
+*~

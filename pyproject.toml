@@ -1,0 +1,39 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "desktop-automation-agent"
+version = "0.1.0"
+description = "Desktop workflow recorder: voice + click screenshots, Whisper + LLM synthesis."
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi>=0.115.0",
+    "uvicorn[standard]>=0.30.0",
+    "browser-use>=0.12.6",
+    "python-dotenv>=1.2.1",
+    "openai>=1.50.0",
+    "pynput>=1.7.7",
+    "mss>=10.0.0",
+    "sounddevice>=0.5.1",
+    "numpy>=2.0.0",
+    "pillow>=10.0.0",
+]
+
+[project.scripts]
+workflow-recorder = "workflow_recorder.cli:main"
+workflow-api = "workflow_recorder.web_api:main"
+browser-use-agent = "workflow_recorder.browser_agent_cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["workflow_recorder"]
+
+[dependency-groups]
+dev = [
+    "pytest>=9.0.0",
+]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
